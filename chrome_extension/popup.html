@@ -1,0 +1,39 @@
+      
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mobile Server Connector</title>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <h3>Connect to Phone</h3>
+    </div>
+
+    <div class="card-body">
+      <div id="status-display">
+        <div id="status-indicator"></div>
+        <span id="status-text">Not Connected</span>
+      </div>
+      <div id="status-ip" class="status-ip-hidden"></div>
+      
+      <div id="connect-form">
+        <div class="input-wrapper">
+          <input type="text" id="ip-input" placeholder="Enter Mobile IP Address" autocomplete="off">
+        </div>
+        <button id="connect-btn" class="button-primary">Connect</button>
+      </div>
+
+      <button id="disconnect-btn" class="button-danger" hidden>Disconnect</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+
+</body>
+</html>

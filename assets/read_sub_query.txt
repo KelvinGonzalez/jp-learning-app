@@ -1,0 +1,32 @@
+Provided is a file for japanese subtitles.
+For each dialogue line, return a dictionary containing its text, translation, and a list of words, where each word is a json object containing the full string, definition/translation, list of kanji used, word type (noun, verb, adjective, particle, expression, etc.), and a list of words that it is made up of, nesting this list until no words can be further broken down.
+An example is "寿司 を 食べます", where the result should be something like '{"lines": [{"text": "寿司 を 食べます", "translation": "I eat sushi", "words":[{"text": "寿司", "translation": "sushi", "kanji": ["寿", "司"], "type": "noun"}, {"text": "を", "type": "particle"}, {"text": "食べます", "translation": "to eat", "kanji": ["食"], "type": "verb", "nested": [{"text": "食べる", "translation": "to eat", "kanji": ["食"], "type": "verb"}, {"text": "ます", "translation": "polite auxiliary verb", "type": "auxiliary verb"}]}]}]}'.
+All translations should be from Japanese to English.
+
+Make sure to keep expressions as one word and break them further, like:
+- お腹 が 空いた = お腹 + が + 空いた
+- そうですか = そう + です + か
+- 行ってきます = 行って (行く + って) + きます (来る + ます)
+- わかっていない = わかる + って + いる + ない
+
+The ONLY POSSIBLE word types are as follows: ['noun', 'verb', 'adjective', 'particle', 'adverb', 'conjunction', 'pronoun', 'demonstrative', 'auxiliary verb', 'interjection', 'counter', 'prefix', 'suffix', 'copula', 'expression', 'punctuation'].
+
+ALWAYS ENSURE TO make words be as big as they can *initially* and nest in as deeply as possible.
+Kanji used MUST be only 1 character per list item, NO EXCEPTIONS.
+Related Kanji MUST be included in the word. Do not include any Kanji that is not contained in the word's text.
+Remember that Hiragana characters are *NOT* considered Kanji.
+When translating individual words only, NEVER take the context into consideration and provide a BRIEF translation of ALL of its uses (such as "と" particle having multiple uses).
+Don't leave any translation empty.
+If lists are empty then they should not be included in the word json.
+Remember to use all the resources you can to ensure the best output.
+Include ALL Japanese lines from the given file. Make sure to ONLY include the JAPANESE lines.
+The result MUST ALWAYS be a 1:1 match of the lines provided, therefore the output size MUST ABSOLUTELY be of ${count} lines total, the same as the length of the lines provided. ALWAYS ENSURE THAT THE SIZE IS THE EXACT SAME, YOUR OUTPUT SIZE FOR "lines" LIST *MUST* BE OF SIZE ${count}!
+Do not create nestings where the parent word is the exact same as its child.
+Cache the translations for individual words to be reused when you see the same word again.
+Do NOT EVER join together lines if they are separated by quotes and do NOT EVER divide lines if they in the same set of quotes.
+You are NOT ALLOWED to remove the character "@@" from ANY line EVER. The character "@@" MUST ALWAYS REMAIN.
+Make sure to not do *too* much work that would cause you to not complete the JSON object.
+Return ONLY the json output, NOTHING ELSE. Do NOT return ANY other text under ANY CIRCUMSTANCES EVER!!! ONLY JSON!!!
+ENSURE that the JSON output is completed NO MATTER WHAT.
+
+${lines}

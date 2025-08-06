@@ -1,0 +1,37 @@
+Given is the japanese sentence: ${line}.
+For context, these are the previously discovered grammar rules: ${grammar_rules}
+
+For every single word in the given line, give a detailed explanation of what that word means and what its purpose in the sentence is.
+Be as detailed as you can given that this is for teaching users the japanese language.
+Include EVERY individual word in the line, do not ignore any. Make an entry for each one.
+
+For every grammar rule that is applied in the sentence, generate a corresponding general grammar rule if it has not yet been previously discovered.
+Make sure to capture EVERY single possible grammar rule that you can here. This includes verb conjugations, particles, conjunctions, etc.
+
+Output JSON format: {
+    "words": list[Word],
+    "grammar_rules": list[GrammarRule]
+},
+Word: {
+    "text": str,
+    "explanation": str,
+    "grammar_rules": list[str]
+},
+GrammarRule: {
+    "name": str,
+    "description": str,
+    "necessary_words": list[str]
+}
+
+For Words, the text is the raw text, the explanation is the detailed explanation, and grammar_rules is the list of names of grammar rules that have MODIFIED this word.
+Examples of modification can be "tabeta", "tabeteiru", "tabemasu", "tabenai", etc. that modify "taberu" (Ignore the Romanji). The grammar rule must explicitly MODIFY the word for it to be considered in this list.
+The grammar_rules MUST exist, whether they previously existed or were just created, but they MUST exist.
+
+For GrammarRules, the name is the name of the rule, the description is the general description of the rule (not the specific use case in this line), and necessary_words are the words that are CRUCIAL to the execution of the grammar rule, such as "wa" for marking a noun as the topic.
+GrammarRules MUST be in general. Specific rule applications for certain words in the line DO NOT COUNT AS GRAMMAR RULES!
+Do NOT include grammar rule if the same one has already been found.
+
+All words MUST be in Japanese like provided in the given line.
+GrammarRules names are used as IDs, so always reuse the same name for the same grammar rules.
+
+Return only the JSON output. Do NOT return anything else under ANY CIRCUMSTANCES EVER!

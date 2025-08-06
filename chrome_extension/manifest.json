@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "JP Learning App Extension",
+  "version": "1.0",
+  "description": "Controls web videos and overlays subtitles from JP Learning App",
+  "permissions": ["scripting", "activeTab", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["socket.io.js", "background.js"]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src ws://*:* wss://*:*;"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {}
+}
